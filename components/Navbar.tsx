@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, UserRound, X } from "lucide-react";
 import { navLinks, site } from "@/lib/site";
 import LoginModal from "./LoginModal";
+import BrandLogo from "./BrandLogo";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -31,10 +32,8 @@ export default function Navbar() {
             scrolled ? "glass shadow-2xl shadow-purple-950/40" : "border border-transparent"
           }`}
         >
-          <a href="#home" className="group flex items-center gap-2.5">
-            <span className="relative grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-purple-500 via-fuchsia-500 to-cyan-400 text-sm font-bold text-white shadow-lg shadow-fuchsia-500/30 transition-transform duration-500 group-hover:rotate-12">
-              {site.brandShort}
-            </span>
+          <a href="#home" className="group flex items-center gap-3">
+            <BrandLogo size={40} />
             <span className="text-lg font-bold text-white">{site.brandName}</span>
           </a>
 

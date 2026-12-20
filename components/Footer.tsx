@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { ShieldAlert } from "lucide-react";
 import { navLinks, site } from "@/lib/site";
+import BrandLogo from "./BrandLogo";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -12,10 +13,8 @@ export default function Footer() {
       <div className="mx-auto max-w-6xl">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
           <div>
-            <div className="flex items-center gap-2.5">
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-purple-500 via-fuchsia-500 to-cyan-400 text-sm font-bold text-white">
-                {site.brandShort}
-              </span>
+            <div className="group flex items-center gap-3">
+              <BrandLogo size={44} />
               <span className="text-lg font-bold text-white">{site.brandName}</span>
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-zinc-400">{site.tagline} — সহজ বাংলায়, হাতে-কলমে।</p>
