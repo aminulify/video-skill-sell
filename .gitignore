@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+
+# next.js build
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# environment variables (কখনোই GitHub-এ পাঠাবেন না)
+.env
+.env.local
+.env.*.local
+
+# রুট ফোল্ডারের মূল ভিডিও ফাইল (কপি public/videos/ এ আছে)
+/1.mp4
+/2.mp4
+/3.mp4
+/4.mp4
+
+# misc
+.DS_Store
+Thumbs.db
+.vercel
+npm-debug.log*
+
+# local tooling
+.claude/

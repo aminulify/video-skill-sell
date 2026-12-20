@@ -1,0 +1,19 @@
+// সাইটের সব সাধারণ তথ্য এক জায়গায় — এখান থেকে নাম/নম্বর বদলালেই পুরো সাইটে বদলে যাবে।
+export const site = {
+  brandName: "আমিনুল একাডেমি",
+  brandShort: "AA",
+  tagline: "Claude AI স্কিল ও প্রফেশনাল ভিডিও এডিটিং",
+  description:
+    "Claude AI দিয়ে কাজ দ্রুত করা আর আমি যেভাবে ভাইরাল রিল এডিট করি — সেই পুরো ওয়ার্কফ্লো এক কোর্সে, সহজ বাংলায়।",
+  courseFee: 500,
+  courseFeeBn: "৫০০",
+  bkashNumber: "01686621361",
+  videos: ["/videos/video1.mp4", "/videos/video2.mp4", "/videos/video3.mp4", "/videos/video4.mp4"],
+};
+
+export const navLinks = [
+  { href: "#home", label: "হোম" },
+  { href: "#gallery", label: "ভিডিও" },
+  { href: "#modules", label: "কোর্স" },
+  { href: "#payment", label: "পেমেন্ট" },
+];
