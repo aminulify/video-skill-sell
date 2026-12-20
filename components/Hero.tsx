@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowRight, Bot, Clapperboard, PlayCircle, Sparkles, Star } from "lucide-react";
+import { ArrowRight, Bot, Clapperboard, PlayCircle, Star } from "lucide-react";
 import { site } from "@/lib/site";
 
 // হেডলাইন: প্রথম লাইনে সমস্যা, দ্বিতীয় লাইনে সমাধান (গ্রেডিয়েন্ট)
@@ -67,21 +67,11 @@ export default function Hero() {
           <p className="text-sm text-zinc-400">{site.ownerRole}</p>
         </motion.div>
 
-        <motion.span
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="glow-border inline-flex items-center gap-2 rounded-full bg-white/5 px-4 py-2 text-sm text-zinc-200"
-        >
-          <Sparkles size={15} className="text-fuchsia-400" />
-          নতুন ব্যাচে ভর্তি চলছে
-        </motion.span>
-
         <motion.h1
           variants={container}
           initial="hidden"
           animate="show"
-          className="mx-auto mt-7 max-w-5xl text-4xl font-bold leading-[1.3] text-white [perspective:800px] sm:text-5xl md:text-6xl lg:text-7xl"
+          className="mx-auto mt-2 max-w-5xl text-4xl font-bold leading-[1.3] text-white [perspective:800px] sm:text-5xl md:text-6xl lg:text-7xl"
         >
           <span className="block">
             {words.map((w, i) => (
