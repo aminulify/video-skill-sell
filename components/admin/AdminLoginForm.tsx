@@ -1,12 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { Eye, EyeOff, Loader2, Lock, ShieldCheck } from "lucide-react";
 
 export default function AdminLoginForm() {
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [show, setShow] = useState(false);
@@ -25,15 +23,15 @@ export default function AdminLoginForm() {
       const res = await fetch("/api/admin/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ email: email.trim(), password: password.trim() }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         setError(data.message || "লগইন ব্যর্থ হয়েছে।");
         return;
       }
-      router.push("/admin");
-      router.refresh();
+      // পুরো পেজ রিলোড — কুকি নিশ্চিতভাবে নিয়ে ড্যাশবোর্ড খোলে
+      window.location.assign("/admin");
     } catch {
       setError("নেটওয়ার্ক সমস্যা। আবার চেষ্টা করুন।");
     } finally {
@@ -61,6 +59,9 @@ export default function AdminLoginForm() {
         id="admin-email"
         type="email"
         autoComplete="username"
+        autoCapitalize="none"
+        autoCorrect="off"
+        spellCheck={false}
         value={email}
         onChange={(e) => setEmail(e.target.value)}
         className={input}
@@ -73,6 +74,9 @@ export default function AdminLoginForm() {
           id="admin-pass"
           type={show ? "text" : "password"}
           autoComplete="current-password"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           className={`${input} pr-12`}

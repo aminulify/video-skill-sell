@@ -9,7 +9,7 @@ export async function POST(req: Request) {
   try {
     const body = await req.json();
     email = typeof body?.email === "string" ? body.email : "";
-    password = typeof body?.password === "string" ? body.password : "";
+    password = typeof body?.password === "string" ? body.password.trim() : "";
   } catch {
     return NextResponse.json({ message: "অনুরোধটি সঠিক নয়।" }, { status: 400 });
   }
