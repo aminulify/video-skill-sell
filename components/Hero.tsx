@@ -4,8 +4,9 @@ import { motion } from "framer-motion";
 import { ArrowRight, Bot, Clapperboard, PlayCircle, Sparkles, Star } from "lucide-react";
 import { site } from "@/lib/site";
 
-const words = ["Claude", "AI", "আর", "ভিডিও", "এডিটিং—"];
-const words2 = ["এক", "কোর্সেই", "প্রো", "লেভেলে"];
+// হেডলাইন: প্রথম লাইনে সমস্যা, দ্বিতীয় লাইনে সমাধান (গ্রেডিয়েন্ট)
+const words = ["আর", "নয়", "ঘণ্টার", "পর", "ঘণ্টা", "এডিটিং—"];
+const words2 = ["Claude", "দিয়েই", "বানান", "Pro", "লেভেলের", "ভিডিও"];
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.08, delayChildren: 0.3 } } };
 const word = {
@@ -49,20 +50,27 @@ export default function Hero() {
           variants={container}
           initial="hidden"
           animate="show"
-          className="mx-auto mt-7 max-w-4xl text-4xl font-bold leading-[1.25] text-white [perspective:800px] sm:text-5xl md:text-6xl lg:text-7xl"
+          className="mx-auto mt-7 max-w-5xl text-4xl font-bold leading-[1.3] text-white [perspective:800px] sm:text-5xl md:text-6xl lg:text-7xl"
         >
           <span className="block">
             {words.map((w, i) => (
-              <motion.span key={i} variants={word} className="mr-3 inline-block">
-                {w}
-              </motion.span>
+              <span key={i}>
+                <motion.span variants={word} className="inline-block">
+                  {w}
+                </motion.span>{" "}
+              </span>
             ))}
           </span>
-          <span className="block">
+          <span className="mt-1 block">
             {words2.map((w, i) => (
-              <motion.span key={i} variants={word} className="text-gradient mr-3 inline-block">
-                {w}
-              </motion.span>
+              <span key={i}>
+                <motion.span variants={word} className="inline-block">
+                  {/* প্রতিটি শব্দে একটু পিছিয়ে শুরু — তাই রঙ শব্দ থেকে শব্দে ঢেউয়ের মতো বয়ে যায় */}
+                  <span className="text-gradient" style={{ animationDelay: `${-i * 0.45}s` }}>
+                    {w}
+                  </span>
+                </motion.span>{" "}
+              </span>
             ))}
           </span>
         </motion.h1>
