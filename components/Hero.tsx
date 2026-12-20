@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight, Bot, Clapperboard, PlayCircle, Sparkles, Star } from "lucide-react";
 import { site } from "@/lib/site";
@@ -36,6 +37,36 @@ export default function Hero() {
       />
 
       <div className="mx-auto max-w-6xl text-center">
+        {/* গোল প্রোফাইল পিকচার — ঘুরন্ত গ্রেডিয়েন্ট রিং ও আলোর আভাসহ */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.6, y: 20 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ type: "spring", stiffness: 160, damping: 16 }}
+          className="mb-7 flex flex-col items-center"
+        >
+          <motion.div
+            animate={{ y: [0, -6, 0] }}
+            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+            className="group relative h-28 w-28 sm:h-32 sm:w-32"
+          >
+            <div className="absolute -inset-3 rounded-full bg-gradient-to-tr from-purple-600 via-fuchsia-500 to-cyan-400 opacity-40 blur-xl transition-opacity duration-500 group-hover:opacity-70" />
+            <div className="absolute -inset-[3px] animate-[spin_6s_linear_infinite] rounded-full bg-[conic-gradient(from_0deg,#a855f7,#ec4899,#fb923c,#22d3ee,#a855f7)]" />
+            <div className="relative h-full w-full overflow-hidden rounded-full border-4 border-ink bg-zinc-200">
+              <Image
+                src={site.ownerPhoto}
+                alt={site.ownerName}
+                fill
+                priority
+                sizes="128px"
+                className="scale-125 object-cover object-[50%_22%] transition-transform duration-500 group-hover:scale-[1.35]"
+              />
+            </div>
+            <span className="absolute bottom-2 right-2 h-4 w-4 rounded-full border-[3px] border-ink bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.8)]" />
+          </motion.div>
+          <p className="mt-4 text-lg font-semibold text-white">{site.ownerName}</p>
+          <p className="text-sm text-zinc-400">{site.ownerRole}</p>
+        </motion.div>
+
         <motion.span
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}

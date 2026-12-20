@@ -5,6 +5,9 @@ export const site = {
   tagline: "Claude AI স্কিল ও প্রফেশনাল ভিডিও এডিটিং",
   description:
     "স্ক্রিপ্ট, কাট, সাবটাইটেল, মোশন — Claude AI-কে নিজের এডিটিং অ্যাসিস্ট্যান্ট বানিয়ে সবকিছু করুন অর্ধেক সময়ে। আমি যেভাবে ভাইরাল রিল বানাই, সেই পুরো ওয়ার্কফ্লো এক কোর্সে, সহজ বাংলায়।",
+  ownerName: "মোঃ আমিনুল ইসলাম",
+  ownerRole: "Video Editor · Claude AI Specialist",
+  ownerPhoto: "/profile.jpg",
   courseFee: 500,
   courseFeeBn: "৫০০",
   bkashNumber: "01686621361",
