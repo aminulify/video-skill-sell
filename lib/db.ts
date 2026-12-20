@@ -1,15 +1,21 @@
 import "server-only";
-import { neon } from "@neondatabase/serverless";
+import postgres from "postgres";
 
-type Sql = ReturnType<typeof neon>;
+type Sql = ReturnType<typeof postgres>;
 let client: Sql | null = null;
 
-// প্রথমবার দরকার হলে কানেকশন তৈরি হয় (বিল্ডের সময় DATABASE_URL না থাকলেও সমস্যা নেই)
+// Supabase Postgres কানেকশন (প্রথমবার দরকার হলে তৈরি হয়)
 export function getSql(): Sql {
   if (!client) {
     const url = process.env.DATABASE_URL;
     if (!url) throw new Error("DATABASE_URL environment variable সেট করা নেই।");
-    client = neon(url);
+    client = postgres(url, {
+      ssl: "require",
+      max: 1, // Vercel serverless-এ প্রতিটি ফাংশনে ১টি কানেকশনই যথেষ্ট
+      prepare: false, // Supabase pooler (Transaction mode) এর জন্য বাধ্যতামূলক
+      idle_timeout: 20,
+      connect_timeout: 15,
+    });
   }
   return client;
 }

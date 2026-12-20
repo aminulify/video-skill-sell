@@ -1,6 +1,6 @@
 -- =========================================================
 -- কোর্স রেজিস্ট্রেশন / পেমেন্ট টেবিল
--- Neon ড্যাশবোর্ড → SQL Editor এ পুরোটা পেস্ট করে Run করুন
+-- Supabase → SQL Editor এ পুরোটা পেস্ট করে Run করুন
 -- =========================================================
 
 CREATE TABLE IF NOT EXISTS enrollments (
@@ -31,3 +31,7 @@ DROP TRIGGER IF EXISTS trg_enrollments_updated_at ON enrollments;
 CREATE TRIGGER trg_enrollments_updated_at
   BEFORE UPDATE ON enrollments
   FOR EACH ROW EXECUTE FUNCTION set_updated_at();
+
+-- নিরাপত্তা: Row Level Security চালু। কেউ ব্রাউজার থেকে Supabase API দিয়ে সরাসরি
+-- এই টেবিল পড়তে/লিখতে পারবে না। আমাদের সার্ভার সরাসরি Postgres কানেকশনে কাজ করে, তাই অ্যাপ ঠিকই চলবে।
+ALTER TABLE enrollments ENABLE ROW LEVEL SECURITY;

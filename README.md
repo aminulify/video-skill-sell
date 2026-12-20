@@ -1,6 +1,6 @@
 # আমিনুল একাডেমি — Claude AI ও ভিডিও এডিটিং কোর্স ওয়েবসাইট
 
-Next.js 16 (App Router) · Tailwind CSS v4 · Framer Motion · Neon Postgres
+Next.js 16 (App Router) · Tailwind CSS v4 · Framer Motion · Supabase (Postgres)
 
 ## ফোল্ডার স্ট্রাকচার
 
@@ -24,7 +24,7 @@ Video project/
 ├── lib/
 │   ├── site.ts        # ব্র্যান্ড নাম, ফি, বিকাশ নম্বর — এখান থেকে বদলান
 │   ├── validation.ts  # ফ্রন্টএন্ড + ব্যাকএন্ড একই ভ্যালিডেশন
-│   ├── db.ts          # Neon কানেকশন
+│   ├── db.ts          # Supabase Postgres কানেকশন
 │   └── auth.ts        # সাইন করা সেশন কুকি
 ├── db/schema.sql      # টেবিল তৈরির SQL
 ├── public/videos/     # video1.mp4 … video4.mp4
@@ -61,14 +61,15 @@ git push -u origin main
 
 > `.env.local` (পাসওয়ার্ড) এবং রুট ফোল্ডারের `1.mp4…4.mp4` `.gitignore`-এ আছে, তাই এগুলো GitHub-এ যাবে না। `public/videos/` এর ভিডিওগুলো যাবে।
 
-### ধাপ ২: ডাটাবেজ তৈরি ও টেবিল সেটআপ (Neon — ফ্রি)
+### ধাপ ২: ডাটাবেজ তৈরি ও টেবিল সেটআপ (Supabase — ফ্রি)
 
-1. https://neon.tech এ গিয়ে GitHub দিয়ে সাইন আপ করুন।
-2. **Create project** → নাম দিন, Region হিসেবে **Singapore (ap-southeast-1)** বেছে নিন (বাংলাদেশের কাছে, তাই দ্রুত)।
-3. বাম মেনু থেকে **SQL Editor** খুলুন → `db/schema.sql` ফাইলের পুরো কোড পেস্ট করে **Run** চাপুন। ✅ `enrollments` টেবিল তৈরি হয়ে যাবে।
-4. ড্যাশবোর্ডে **Connect** বাটনে চাপুন → connection string (`postgresql://...sslmode=require`) কপি করে রাখুন। এটাই আপনার `DATABASE_URL`।
+1. https://supabase.com এ GitHub দিয়ে সাইন আপ করুন → **New project**।
+2. নাম দিন, একটি **Database Password** দিন (কোথাও লিখে রাখুন!), Region হিসেবে **Singapore** বেছে নিন → **Create new project** (১–২ মিনিট লাগে)।
+3. বাম মেনু থেকে **SQL Editor → New query** → `db/schema.sql` ফাইলের পুরো কোড পেস্ট করে **Run** চাপুন। ✅ `enrollments` টেবিল তৈরি হবে।
+4. ওপরের **Connect** বাটন → **Transaction pooler** (port **6543**) এর connection string কপি করুন। `[YOUR-PASSWORD]` অংশে ধাপ ২-এর পাসওয়ার্ড বসান। এটাই আপনার `DATABASE_URL`:
+   `postgresql://postgres.xxxx:পাসওয়ার্ড@aws-0-ap-southeast-1.pooler.supabase.com:6543/postgres`
 
-> চাইলে Vercel ড্যাশবোর্ডের **Storage → Neon** থেকেও ডাটাবেজ বানানো যায়; তখন `DATABASE_URL` নিজে থেকেই প্রজেক্টে যোগ হয়ে যায়। টেবিল বানাতে তখনও SQL Editor-এ `schema.sql` রান করতে হবে।
+> ⚠️ Vercel-এর জন্য অবশ্যই **Transaction pooler (6543)** ব্যবহার করুন, Direct connection নয়। পাসওয়ার্ডে `@ # / :` থাকলে URL-এ বদলে দিতে হয় (যেমন `@` → `%40`), তাই শুধু ইংরেজি অক্ষর ও সংখ্যার পাসওয়ার্ড দেওয়াই সহজ।
 
 ### ধাপ ৩: Vercel-এ লাইভ করা
 
@@ -78,7 +79,7 @@ git push -u origin main
 
 | Name | Value |
 |---|---|
-| `DATABASE_URL` | Neon থেকে কপি করা connection string |
+| `DATABASE_URL` | Supabase থেকে কপি করা Transaction pooler connection string |
 | `ADMIN_EMAIL` | আপনার এডমিন ইমেইল |
 | `ADMIN_PASSWORD` | শক্তিশালী পাসওয়ার্ড (১২+ অক্ষর) |
 | `ADMIN_SESSION_SECRET` | ৩২+ অক্ষরের র‍্যান্ডম স্ট্রিং (নিচের কমান্ডে বানান) |
