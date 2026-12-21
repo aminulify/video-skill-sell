@@ -2,10 +2,53 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { AlertCircle, Check, CheckCircle2, Copy, Hash, Loader2, Mail, Phone, Send, User } from "lucide-react";
+import {
+  AlertCircle,
+  Check,
+  CheckCircle2,
+  Clock,
+  Copy,
+  FileArchive,
+  Hash,
+  Loader2,
+  Mail,
+  MailCheck,
+  Phone,
+  PlayCircle,
+  Send,
+  User,
+} from "lucide-react";
 import { site } from "@/lib/site";
 import { normalizeEnrollment, validateEnrollment, type EnrollErrors, type EnrollField } from "@/lib/validation";
 import Reveal, { SectionHeading } from "./Reveal";
+
+// ফর্ম সাবমিটের পর ব্যবহারকারীকে দেখানো পরবর্তী ধাপগুলো
+const afterSteps = [
+  {
+    icon: Clock,
+    title: "পেমেন্ট স্ট্যাটাস: Pending",
+    text: "আপনার ফর্ম সফলভাবে জমা হয়েছে এবং পেমেন্ট বর্তমানে পেন্ডিং (Pending) অবস্থায় রয়েছে। পেমেন্ট অনুমোদনের পর পরবর্তী ধাপ শুরু হবে।",
+    accent: "from-amber-500 to-orange-500",
+  },
+  {
+    icon: MailCheck,
+    title: "ড্রাইভ লিংক আসবে ইমেইলে",
+    text: "পেমেন্ট অনুমোদিত হওয়ার সাথে সাথেই ড্রাইভের ইউআরএল (Drive URL) আপনার ইমেইলে পাঠিয়ে দেওয়া হবে। অনুগ্রহ করে আপনার ইমেইল ইনবক্স চেক করুন।",
+    accent: "from-sky-500 to-cyan-400",
+  },
+  {
+    icon: FileArchive,
+    title: "জিপ ফাইল ডাউনলোড ও এক্সট্রাক্ট",
+    text: "ইমেইলে প্রাপ্ত ড্রাইভ লিংক থেকে জিপ (ZIP) ফাইলটি ডাউনলোড করুন। এরপর ফাইলের ওপর রাইট ক্লিক করে 'Extract' বা আনজিপ করে ফাইলগুলো ব্যবহার করুন।",
+    accent: "from-fuchsia-500 to-pink-500",
+  },
+  {
+    icon: PlayCircle,
+    title: "ভিডিও গাইড দেখুন",
+    text: "ড্রাইভ ফোল্ডারের ভেতরে থাকা ভিডিওটি দেখে পুরো প্রক্রিয়াটি ভালোভাবে বুঝে নিন।",
+    accent: "from-purple-500 to-violet-500",
+  },
+];
 
 const steps = [
   "বিকাশ অ্যাপ বা *247# ডায়াল করে Send Money সিলেক্ট করুন",
@@ -197,24 +240,52 @@ export default function Payment() {
                 key="ok"
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="flex min-h-[420px] flex-col items-center justify-center text-center"
+                className="flex flex-col items-center text-center"
               >
                 <motion.span
                   initial={{ scale: 0, rotate: -90 }}
                   animate={{ scale: 1, rotate: 0 }}
                   transition={{ type: "spring", stiffness: 200, damping: 12, delay: 0.1 }}
-                  className="grid h-24 w-24 place-items-center rounded-full bg-emerald-500/15 text-emerald-400 shadow-[0_0_60px_rgba(16,185,129,0.4)]"
+                  className="grid h-20 w-20 place-items-center rounded-full bg-emerald-500/15 text-emerald-400 shadow-[0_0_60px_rgba(16,185,129,0.4)]"
                 >
-                  <CheckCircle2 size={56} />
+                  <CheckCircle2 size={46} />
                 </motion.span>
-                <h3 className="mt-6 text-2xl font-bold text-white sm:text-3xl">ধন্যবাদ, {values.fullName.split(" ")[0]}!</h3>
-                <p className="mt-3 max-w-md leading-relaxed text-zinc-300">
-                  আপনার তথ্য সফলভাবে জমা হয়েছে। স্ট্যাটাস এখন <span className="font-semibold text-amber-300">Pending</span>।
-                  পেমেন্ট যাচাই করে শীঘ্রই <span className="font-semibold text-white">{normalizeEnrollment(values).email}</span>-এ কোর্সের এক্সেস লিংক পাঠানো হবে।
-                </p>
-                <p className="mt-4 rounded-xl bg-white/5 px-4 py-2 font-mono text-sm text-zinc-400">
-                  TrxID: {normalizeEnrollment(values).trxId}
-                </p>
+                <h3 className="mt-5 text-2xl font-bold text-white sm:text-3xl">ধন্যবাদ, {values.fullName.split(" ")[0]}!</h3>
+                <p className="mt-2 text-zinc-300">আপনার ফর্ম সফলভাবে জমা হয়েছে।</p>
+                <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-sm">
+                  <span className="rounded-xl bg-white/5 px-3 py-1.5 font-mono text-zinc-400">TrxID: {normalizeEnrollment(values).trxId}</span>
+                  <span className="rounded-xl bg-white/5 px-3 py-1.5 text-zinc-400">
+                    ইমেইল: <span className="text-white">{normalizeEnrollment(values).email}</span>
+                  </span>
+                </div>
+
+                <h4 className="mt-8 w-full text-left text-lg font-bold text-white">এরপর যা হবে</h4>
+                <ol className="mt-4 w-full space-y-3 text-left">
+                  {afterSteps.map((s, i) => (
+                    <motion.li
+                      key={s.title}
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.35 + i * 0.12, ease: [0.22, 1, 0.36, 1] }}
+                      className="relative flex gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4"
+                    >
+                      {/* ধাপগুলোর মাঝের সংযোগ রেখা */}
+                      {i < afterSteps.length - 1 && (
+                        <span className="absolute bottom-[-14px] left-[38px] top-[60px] w-[2px] bg-gradient-to-b from-white/20 to-transparent" />
+                      )}
+                      <span className={`relative grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br ${s.accent} text-white shadow-lg`}>
+                        <s.icon size={20} />
+                        <span className="absolute -right-1.5 -top-1.5 grid h-5 w-5 place-items-center rounded-full bg-ink text-[11px] font-bold text-white ring-1 ring-white/20">
+                          {["১", "২", "৩", "৪"][i]}
+                        </span>
+                      </span>
+                      <span>
+                        <span className="block font-semibold text-white">{s.title}</span>
+                        <span className="mt-1 block text-sm leading-relaxed text-zinc-400">{s.text}</span>
+                      </span>
+                    </motion.li>
+                  ))}
+                </ol>
               </motion.div>
             ) : (
               <motion.form key="form" onSubmit={onSubmit} noValidate exit={{ opacity: 0, y: -20 }}>
