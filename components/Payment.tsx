@@ -53,7 +53,7 @@ const afterSteps = [
 const steps = [
   "বিকাশ অ্যাপ বা *247# ডায়াল করে Send Money সিলেক্ট করুন",
   "নিচের বিকাশ নম্বরটি দিন (পার্সোনাল)",
-  "টাকার পরিমাণ লিখুন: ৫০০ টাকা",
+  `টাকার পরিমাণ লিখুন: ${site.courseFeeBn} টাকা`,
   "পেমেন্ট শেষে SMS থেকে TrxID কপি করে ফর্মে দিন",
 ];
 
@@ -86,7 +86,7 @@ function CopyNumber() {
   }
 
   return (
-    <div className="relative flex flex-col items-stretch gap-3 rounded-2xl border border-bkash/30 bg-bkash/10 p-4 sm:flex-row sm:items-center sm:justify-between">
+    <div className="relative flex flex-col items-stretch gap-3 rounded-2xl border border-bkash/30 bg-bkash/10 p-4 sm:flex-row sm:items-center sm:justify-between lg:flex-col lg:items-stretch">
       <div>
         <p className="text-xs text-pink-200/80">বিকাশ নম্বর (Send Money · পার্সোনাল)</p>
         <p className="mt-1 font-mono text-2xl font-bold tracking-wider text-white sm:text-3xl">{site.bkashNumber}</p>
@@ -180,7 +180,7 @@ export default function Payment() {
         eyebrow="ভর্তি ও পেমেন্ট"
         title={
           <>
-            মাত্র <span className="text-gradient">৫০০ টাকায়</span> আজই শুরু করুন
+            মাত্র <span className="text-gradient">{site.courseFeeBn} টাকায়</span> আজই শুরু করুন
           </>
         }
         subtitle="বিকাশে Send Money করে নিচের ফর্মটি পূরণ করুন। পেমেন্ট যাচাই হলে আপনার ইমেইলে কোর্সের এক্সেস লিংক পাঠানো হবে।"
@@ -194,7 +194,14 @@ export default function Payment() {
             <span className="text-xs text-zinc-400">একবারের পেমেন্ট</span>
           </div>
 
-          <p className="mt-6 text-sm text-zinc-400">কোর্স ফি</p>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <p className="text-sm text-zinc-400">
+              রেগুলার ফি:{" "}
+              <del className="text-xl font-semibold text-zinc-400 decoration-red-500 decoration-2">৳{site.regularFeeBn} টাকা</del>
+            </p>
+            <span className="rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-300">{site.discountBn} ছাড়</span>
+          </div>
+          <p className="mt-4 text-sm font-medium text-zinc-300">ডিসকাউন্ট প্রাইস</p>
           <div className="mt-1 flex items-end gap-2">
             <motion.span
               initial={{ scale: 0.6, opacity: 0 }}

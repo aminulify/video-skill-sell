@@ -36,7 +36,10 @@ export default function Footer() {
           <div>
             <h4 className="font-semibold text-white">পেমেন্ট তথ্য</h4>
             <ul className="mt-4 space-y-2.5 text-sm text-zinc-400">
-              <li>কোর্স ফি: ৳{site.courseFeeBn} টাকা</li>
+              <li>
+                কোর্স ফি: <del className="text-zinc-500">৳{site.regularFeeBn}</del>{" "}
+                <span className="font-semibold text-white">৳{site.courseFeeBn} টাকা</span>
+              </li>
               <li>বিকাশ (Send Money): {site.bkashNumber}</li>
               <li>পেমেন্ট যাচাইয়ের পর ইমেইলে এক্সেস লিংক</li>
             </ul>

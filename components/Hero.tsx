@@ -116,7 +116,9 @@ export default function Hero() {
             className="group relative inline-flex items-center gap-2 overflow-hidden rounded-2xl bg-gradient-to-r from-purple-600 via-fuchsia-600 to-pink-600 px-8 py-4 text-lg font-semibold text-white shadow-[0_0_40px_rgba(217,70,239,0.45)] transition hover:scale-[1.03] hover:shadow-[0_0_60px_rgba(217,70,239,0.65)]"
           >
             <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
-            এখনই শিখুন — {site.courseFeeBn} টাকা
+            <span>
+              এখনই শিখুন — <del className="text-base font-normal text-white/70">{site.regularFeeBn}</del> {site.courseFeeBn} টাকা
+            </span>
             <ArrowRight size={20} className="transition-transform group-hover:translate-x-1" />
           </a>
           <a

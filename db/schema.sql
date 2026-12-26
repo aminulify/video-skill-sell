@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS enrollments (
   phone       VARCHAR(20)  NOT NULL,
   email       VARCHAR(255) NOT NULL,
   trx_id      VARCHAR(30)  NOT NULL UNIQUE,      -- একই TrxID দুইবার জমা হবে না
-  amount      INTEGER      NOT NULL DEFAULT 500,
+  amount      INTEGER      NOT NULL DEFAULT 499,
   status      VARCHAR(10)  NOT NULL DEFAULT 'Pending'
               CHECK (status IN ('Pending', 'Paid')),
   created_at  TIMESTAMPTZ  NOT NULL DEFAULT NOW(),

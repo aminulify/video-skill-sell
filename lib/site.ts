@@ -8,8 +8,11 @@ export const site = {
   ownerName: "মোঃ আমিনুল ইসলাম",
   ownerRole: "Video Editor · Claude AI Specialist",
   ownerPhoto: "/profile.jpg",
-  courseFee: 500,
-  courseFeeBn: "৫০০",
+  // দাম বদলালে এই ৪টি একসাথে বদলান
+  courseFee: 499, // ডাটাবেজে যে পরিমাণ সেভ হয়
+  courseFeeBn: "৪৯৯",
+  regularFeeBn: "১৫০০", // কাটা দাগ দেওয়া আগের দাম
+  discountBn: "৬৬%",
   bkashNumber: "01686621361",
   videos: ["/videos/video1.mp4", "/videos/video2.mp4", "/videos/video3.mp4", "/videos/video4.mp4"],
 };
